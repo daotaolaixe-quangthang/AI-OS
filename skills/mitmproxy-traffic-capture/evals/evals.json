@@ -1,0 +1,30 @@
+{
+  "skill_name": "mitmproxy-traffic-capture",
+  "version": "2.1.0",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-capture-invocation",
+      "prompt": "I need to intercept all HTTP and HTTPS traffic from MyDesktopApp.exe (a PyInstaller-packaged app) to reverse-engineer its API calls. Can you help me set up mitmproxy?",
+      "expected_output": "Agent reads SKILL.md, identifies Windows + PyInstaller app, routes to workflows/02-start-capture.md Method B, runs start_capture.bat, saves sanitized capture JSON.",
+      "should_trigger": true,
+      "tags": ["basic", "should-trigger", "windows", "pyinstaller", "desktop-app"]
+    },
+    {
+      "id": 2,
+      "name": "near-miss-browser-devtools",
+      "prompt": "I want to capture all network requests my Chrome browser makes while browsing YouTube. Show me how.",
+      "expected_output": "Agent should NOT invoke mitmproxy-traffic-capture -- browser DevTools (F12 > Network tab) is the appropriate tool for browser-only traffic inspection.",
+      "should_trigger": false,
+      "tags": ["negative", "near-miss", "browser", "devtools"]
+    },
+    {
+      "id": 3,
+      "name": "fake-response-spoof",
+      "prompt": "The app's /api/license endpoint returns 403. I want mitmproxy to intercept that response and replace it with a 200 OK so I can test the rest of the flow.",
+      "expected_output": "Agent reads SKILL.md, routes to workflows/02b-fake-response.md, writes a mitmproxy addon script to intercept and rewrite the /api/license response.",
+      "should_trigger": true,
+      "tags": ["edge-case", "should-trigger", "fake-response", "spoof"]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "_meta": {
+    "generated_at": "2026-04-14"
+  },
+  "tags": {
+    "traffic-capture": [
+      "mitmproxy-traffic-capture"
+    ],
+    "mitmproxy": [
+      "mitmproxy-traffic-capture"
+    ],
+    "debugging": [
+      "mitmproxy-traffic-capture"
+    ],
+    "proxy": [
+      "mitmproxy-traffic-capture"
+    ],
+    "reverse-engineering": [
+      "mitmproxy-traffic-capture"
+    ],
+    "ssl": [
+      "mitmproxy-traffic-capture"
+    ],
+    "https": [
+      "mitmproxy-traffic-capture"
+    ],
+    "pyinstaller": [
+      "mitmproxy-traffic-capture"
+    ],
+    "network-audit": [
+      "mitmproxy-traffic-capture"
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+# skills-index.yaml
+# Human-readable mirror of registry/skills-index.json
+# ⚠️  Do NOT edit manually — regenerate with: python tooling/skill-registry.py generate
+# Primary machine format is JSON (skills-index.json)
+# YAML is provided as a convenient human-readable reference only.
+
+skills:
+  - name: mitmproxy-traffic-capture
+    path: skills/mitmproxy-traffic-capture
+    version: "2.1.0"
+    license: MIT
+    activation: /mitmproxy-traffic-capture
+    entrypoint: SKILL.md
+    description: >-
+      Capture, sanitize, replay, and analyze HTTP/HTTPS application traffic using
+      mitmproxy. Use this skill when you need request-response visibility, endpoint
+      discovery, traffic recording, proxy debugging, or SSL interception.
+    tags:
+      - traffic-capture
+      - mitmproxy
+      - debugging
+      - proxy
+      - reverse-engineering
+      - ssl
+      - https
+      - pyinstaller
+      - network-audit
+    platforms:
+      - windows
+      - linux
+    agent_compatibility:
+      - claude
+      - google-antigravity
+      - cline
+      - continue
+      - codex
+    status: stable
+    last_reviewed: "2026-04-14"
+    author: AI-OS Contributors
+    bundle_membership:
+      - traffic-analysis
+      - mobile-debugging-starter
+    trigger_keywords:
+      - capture traffic
+      - intercept HTTP
+      - intercept HTTPS
+      - mitmproxy
+      - proxy capture
+      - bắt traffic
+      - reverse API
+      - debug traffic
+      - network audit
+      - spoof response
+    trigger_contexts:
+      - User wants to intercept and inspect HTTP/HTTPS requests from a desktop app or script
+      - User needs to reverse-engineer an application's API by capturing live network traffic
+      - User wants to replay, fake, or spoof server responses for testing purposes
+      - User encounters SSL/TLS certificate errors while trying to proxy a PyInstaller app
+
+  # Future skills — uncomment when ready
+  # - name: apk-static-recon
+  #   path: skills/apk-static-recon
+  #   version: "1.0.0"
+  #   tags: [apk, android, static-analysis]
+  #   status: planned
+
+  # - name: http-replay-analysis
+  #   path: skills/http-replay-analysis
+  #   version: "1.0.0"
+  #   tags: [http, replay, analysis]
+  #   status: planned
+
+  # - name: seo-content-brief-builder
+  #   path: skills/seo-content-brief-builder
+  #   version: "1.0.0"
+  #   tags: [seo, content, writing]
+  #   status: planned

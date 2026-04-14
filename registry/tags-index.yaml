@@ -1,0 +1,41 @@
+tags:
+  traffic-capture:
+    description: Skills for intercepting and recording network traffic
+    skills: [mitmproxy-traffic-capture]
+
+  mitmproxy:
+    description: Skills using mitmproxy as the core tool
+    skills: [mitmproxy-traffic-capture]
+
+  debugging:
+    description: Skills focused on debugging applications
+    skills: [mitmproxy-traffic-capture]
+
+  proxy:
+    description: Skills involving proxy configuration or usage
+    skills: [mitmproxy-traffic-capture]
+
+  reverse-engineering:
+    description: Skills for reverse engineering applications or APIs
+    skills: [mitmproxy-traffic-capture]
+
+  ssl:
+    description: Skills dealing with SSL/TLS certificate management
+    skills: [mitmproxy-traffic-capture]
+
+  https:
+    description: Skills for intercepting or working with HTTPS traffic
+    skills: [mitmproxy-traffic-capture]
+
+  # Planned tags
+  apk:
+    description: Skills for Android APK analysis
+    skills: []
+
+  android:
+    description: Skills for Android platform
+    skills: []
+
+  seo:
+    description: Skills for SEO and content optimization
+    skills: []

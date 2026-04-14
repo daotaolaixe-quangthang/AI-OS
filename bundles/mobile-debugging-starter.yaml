@@ -1,0 +1,38 @@
+name: mobile-debugging-starter
+description: >
+  Starter bundle for mobile traffic debugging and reverse engineering.
+  Covers traffic capture, APK analysis, and HTTP replay workflows.
+version: 1.0.0
+status: partial   # apk-static-recon and http-replay-analysis not yet authored
+
+skills:
+  - name: mitmproxy-traffic-capture
+    path: skills/mitmproxy-traffic-capture
+    status: stable
+    role: >
+      Primary capture and analysis layer.
+      Use to intercept, record, and map all HTTP/HTTPS traffic
+      from mobile apps running through emulator or system proxy.
+
+  - name: apk-static-recon        # planned
+    path: skills/apk-static-recon
+    status: planned
+    role: >
+      Static analysis of Android APK files.
+      Extract endpoints, API keys, hardcoded secrets from decompiled code.
+
+  - name: http-replay-analysis    # planned
+    path: skills/http-replay-analysis
+    status: planned
+    role: >
+      Replay captured HTTP sessions and compare responses.
+      Useful for regression testing and API documentation.
+
+install_order:
+  - mitmproxy-traffic-capture
+  - apk-static-recon
+  - http-replay-analysis
+
+notes: >
+  Install skills independently. Each skill folder is self-contained.
+  Use tooling/install-skill.py to symlink skills into your project.

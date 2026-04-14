@@ -1,0 +1,244 @@
+# AI-OS Manifest Schema
+# Authoritative schema for all skill manifest.yaml files in skills/
+# Docs: shared/conventions/folder-contract.md
+# Validate with: python tooling/validate-skill.py <skill-path>
+#
+# Schema version: 2.0.0 (updated 2026-04-14)
+# Changelog:
+#   2.0.0 — Added license, activation, metadata (author/created/last_reviewed/
+#            review_interval_days), dependencies.external (URL-based)
+#   1.0.0 — Initial schema
+
+"$schema": "http://json-schema.org/draft-07/schema#"
+title: AI-OS Skill Manifest
+type: object
+
+# ── Required fields ──────────────────────────────────────────────────────────
+required:
+  - name
+  - version
+  - license
+  - activation
+  - description
+  - entrypoint
+  - readme
+  - tags
+  - platforms
+  - agent_compatibility
+  - recommended_files
+  - inputs
+  - outputs
+  - dependencies
+  - entry_workflows
+  - status
+
+# ── Optional but recommended fields ──────────────────────────────────────────
+# metadata, changelog, asset_layers — see properties below
+
+properties:
+
+  # ── Identity ───────────────────────────────────────────────────────────────
+
+  name:
+    type: string
+    description: "Skill identifier. Must match folder name exactly. kebab-case only."
+    pattern: "^[a-z][a-z0-9-]+[a-z0-9]$"
+    maxLength: 64
+    examples: ["mitmproxy-traffic-capture", "apk-static-recon"]
+
+  version:
+    type: string
+    description: "Semantic version (MAJOR.MINOR.PATCH)"
+    pattern: "^\\d+\\.\\d+\\.\\d+$"
+    examples: ["1.0.0", "2.1.0"]
+
+  license:
+    type: string
+    description: "SPDX license identifier. Required for all skills."
+    examples: ["MIT", "Apache-2.0", "GPL-3.0"]
+
+  activation:
+    type: string
+    description: "Slash-command trigger for agent invocation. Format: /skill-name"
+    pattern: "^/[a-z][a-z0-9-]+[a-z0-9]$"
+    examples: ["/mitmproxy-traffic-capture", "/apk-static-recon"]
+
+  description:
+    type: string
+    description: >
+      Human + agent readable description. Should include trigger keywords so
+      agents can discover this skill by semantic match. Max 1024 chars.
+    minLength: 20
+    maxLength: 1024
+
+  entrypoint:
+    type: string
+    description: "Always SKILL.md — the AI-facing entrypoint."
+    const: "SKILL.md"
+
+  readme:
+    type: string
+    description: "Always README.md — human-facing quick start."
+    const: "README.md"
+
+  changelog:
+    type: string
+    description: "Always CHANGELOG.md — version history."
+    const: "CHANGELOG.md"
+
+  # ── Discovery ──────────────────────────────────────────────────────────────
+
+  tags:
+    type: array
+    description: "Searchable tags for skill discovery in registry."
+    minItems: 1
+    items:
+      type: string
+      pattern: "^[a-z][a-z0-9-]*[a-z0-9]?$"
+    examples: [["traffic-capture", "mitmproxy", "debugging", "proxy"]]
+
+  platforms:
+    type: array
+    description: "Target platforms this skill supports."
+    minItems: 1
+    items:
+      type: string
+      enum: [windows, linux, macos, docker, android, ios, any]
+
+  # ── Agent Compatibility ───────────────────────────────────────────────────
+
+  agent_compatibility:
+    type: array
+    description: "List of AI agents this skill has tested adapters for."
+    minItems: 1
+    items:
+      type: string
+      enum: [claude, google-antigravity, cline, continue, codex, copilot, cursor, windsurf]
+
+  # ── File References ───────────────────────────────────────────────────────
+
+  recommended_files:
+    type: array
+    description: "Ordered list of files an agent should load for typical usage."
+    minItems: 1
+    items:
+      type: string
+
+  entry_workflows:
+    type: array
+    description: "Ordered list of primary workflow files (most-used first)."
+    minItems: 1
+    items:
+      type: string
+
+  # ── I/O Contract ──────────────────────────────────────────────────────────
+
+  inputs:
+    type: array
+    description: "What this skill expects as input from the user or calling agent."
+    minItems: 1
+    items:
+      type: string
+
+  outputs:
+    type: array
+    description: "What this skill produces as output artifacts."
+    minItems: 1
+    items:
+      type: string
+
+  # ── Dependencies ─────────────────────────────────────────────────────────
+
+  dependencies:
+    type: object
+    description: "External and internal dependencies for this skill."
+    properties:
+
+      external:
+        type: array
+        description: >
+          External URLs this skill depends on. Used by staleness-check.py
+          --check-deps to verify dependency health.
+        items:
+          type: object
+          required: [url, name, type]
+          properties:
+            url:
+              type: string
+              format: uri
+            name:
+              type: string
+            type:
+              type: string
+              enum: [api, docs, package, service, other]
+
+      required_tools:
+        type: array
+        description: "Tool/package names that must be installed for this skill."
+        items:
+          type: string
+
+      optional_tools:
+        type: array
+        description: "Tools that enhance but are not required for this skill."
+        items:
+          type: string
+
+      internal:
+        type: array
+        description: "Other AI-OS skill names this skill depends on."
+        items:
+          type: string
+
+  # ── Status ────────────────────────────────────────────────────────────────
+
+  status:
+    type: string
+    description: "Lifecycle status of this skill."
+    enum: [planned, draft, stable, deprecated]
+
+  # ── Metadata (optional, enables staleness tracking) ───────────────────────
+
+  metadata:
+    type: object
+    description: >
+      Authorship and lifecycle metadata. Required for staleness-check.py
+      to track review schedules.
+    properties:
+      author:
+        type: string
+        description: "Primary author or maintainer email/name."
+      created:
+        type: string
+        description: "ISO date when skill was first created. YYYY-MM-DD."
+        pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+      last_reviewed:
+        type: string
+        description: "ISO date of last content review. YYYY-MM-DD."
+        pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+      review_interval_days:
+        type: integer
+        description: "How often this skill should be reviewed (days)."
+        minimum: 1
+        maximum: 365
+
+  # ── Asset Layer Model (optional but recommended) ─────────────────────────
+
+  asset_layers:
+    type: object
+    description: "3-tier asset categorization: reasoning / execution / static."
+    properties:
+      reasoning:
+        type: array
+        items:
+          type: string
+      execution:
+        type: array
+        items:
+          type: string
+      static:
+        type: array
+        items:
+          type: string
+
+additionalProperties: false

@@ -1,0 +1,32 @@
+bundles:
+  - name: mobile-debugging-starter
+    path: bundles/mobile-debugging-starter.yaml
+    description: Starter bundle for mobile traffic debugging and reverse engineering
+    skills:
+      - mitmproxy-traffic-capture
+      - apk-static-recon        # planned
+      - http-replay-analysis    # planned
+    status: partial             # some skills not yet authored
+
+  - name: traffic-analysis
+    path: bundles/traffic-analysis.yaml
+    description: Full traffic capture and analysis workflow bundle
+    skills:
+      - mitmproxy-traffic-capture
+      - http-replay-analysis    # planned
+    status: partial
+
+  - name: ecommerce-seo
+    path: bundles/ecommerce-seo.yaml
+    description: SEO content brief and technical audit for ecommerce sites
+    skills:
+      - seo-content-brief-builder  # planned
+    status: planned
+
+  - name: incident-response
+    path: bundles/incident-response.yaml
+    description: Rapid incident triage using traffic and endpoint analysis
+    skills:
+      - mitmproxy-traffic-capture
+      - http-replay-analysis    # planned
+    status: partial

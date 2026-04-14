@@ -1,0 +1,185 @@
+# =============================================================================
+# AI-OS .gitignore
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Python
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+*.pyo
+.Python
+build/
+dist/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.virtualenv/
+
+# Type checkers & linters
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.pytype/
+.pyre/
+
+# Testing & coverage
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+*.py,cover
+nosetests.xml
+test-results/
+test-reports/
+
+# -----------------------------------------------------------------------------
+# Environment & Secrets
+# -----------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.template
+*.env
+secrets.yaml
+secrets.json
+secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+
+# -----------------------------------------------------------------------------
+# Node / npm (tooling scripts that may use JS)
+# -----------------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.npm/
+.yarn/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# -----------------------------------------------------------------------------
+# Mitmproxy captures & traffic output
+# -----------------------------------------------------------------------------
+*.mitm
+*.mitmproxy
+captures/
+traffic-captures/
+traffic-logs/
+*.har
+*.pcap
+*.pcapng
+mitmproxy-ca-cert.*
+~/.mitmproxy/
+
+# Skill runtime output directories
+output/
+outputs/
+results/
+logs/
+*.log
+
+# -----------------------------------------------------------------------------
+# Registry auto-generated backups & indexes
+# -----------------------------------------------------------------------------
+registry/*.bak
+registry/*.tmp
+
+# -----------------------------------------------------------------------------
+# OS & editor artifacts
+# -----------------------------------------------------------------------------
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+.nfs*
+
+# VS Code
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Vim / Emacs
+*.swp
+*.swo
+*.tmp
+*#
+
+# -----------------------------------------------------------------------------
+# Temporary & generated files
+# -----------------------------------------------------------------------------
+tmp/
+temp/
+.temp/
+.tmp/
+scratch/
+*.bak
+*.orig
+*.rej
+*.patch
+
+# Compiled / packaged skill bundles (build artifacts, not source)
+bundles/*.zip
+bundles/*.tar.gz
+bundles/*.tgz
+
+# Jupyter (if ever used for analysis)
+.ipynb_checkpoints/
+*.ipynb
+
+# -----------------------------------------------------------------------------
+# CI / CD & cloud tool caches
+# -----------------------------------------------------------------------------
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+.terraform/
+*.tfstate
+*.tfstate.*

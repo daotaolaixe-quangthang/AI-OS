@@ -1,0 +1,126 @@
+# AI-OS Skill Manifest
+# Schema: shared/schemas/manifest.schema.yaml
+# Docs:   shared/conventions/folder-contract.md
+
+name: mitmproxy-traffic-capture
+version: 2.1.0
+license: MIT
+activation: /mitmproxy-traffic-capture
+
+description: >
+  Capture, sanitize, replay, and analyze HTTP/HTTPS application traffic using mitmproxy.
+  Use this skill when you need request-response visibility, endpoint discovery, traffic
+  recording, proxy debugging, or comparative session analysis. Supports Windows 11 and
+  Linux Ubuntu. Handles bundled SSL for PyInstaller/PySide6/Qt6 apps (libssl-3.dll).
+  Activates on: capture traffic, bắt traffic, proxy capture, mitmproxy, intercept HTTP,
+  reverse API, fake response, spoof response, SSL_CERT_FILE, REQUESTS_CA_BUNDLE,
+  bundled OpenSSL, PyInstaller proxy, debug traffic, network audit.
+
+trigger_keywords:
+  - capture traffic
+  - intercept HTTP
+  - intercept HTTPS
+  - mitmproxy
+  - proxy capture
+  - bắt traffic
+  - reverse API
+  - debug traffic
+  - network audit
+  - spoof response
+
+trigger_contexts:
+  - User wants to intercept and inspect HTTP/HTTPS requests from a desktop app or script
+  - User needs to reverse-engineer an application's API by capturing live network traffic
+  - User wants to replay, fake, or spoof server responses for testing purposes
+  - User encounters SSL/TLS certificate errors while trying to proxy a PyInstaller app
+
+entrypoint: SKILL.md
+readme: README.md
+changelog: CHANGELOG.md
+
+metadata:
+  author: AI-OS Contributors
+  created: 2026-04-14
+  last_reviewed: 2026-04-14
+  review_interval_days: 90
+
+tags:
+  - traffic-capture
+  - mitmproxy
+  - debugging
+  - proxy
+  - reverse-engineering
+  - ssl
+  - https
+  - pyinstaller
+  - network-audit
+
+platforms:
+  - windows
+  - linux
+
+agent_compatibility:
+  - claude
+  - google-antigravity
+  - cline
+  - continue
+  - codex
+
+recommended_files:
+  - SKILL.md
+  - workflows/02-start-capture.md
+  - references/output-schema.md
+  - agents/<your-agent>.md
+
+inputs:
+  - desktop app executable path (Windows .exe / Linux binary)
+  - mitmproxy capture dump (.json)
+  - HAR file
+  - replay logs
+
+outputs:
+  - sanitized capture artifacts (JSON)
+  - endpoint summary (Markdown)
+  - incident/analysis report (Markdown)
+  - findings JSON
+
+# External dependencies (used by staleness-check.py --check-deps)
+dependencies:
+  external:
+    - url: https://docs.mitmproxy.org/stable/
+      name: mitmproxy documentation
+      type: docs
+    - url: https://pypi.org/pypi/mitmproxy/json
+      name: mitmproxy PyPI package
+      type: api
+  required_tools:
+    - python >= 3.9
+    - mitmproxy >= 10.0
+  optional_tools:
+    - powershell (Windows)
+    - bash (Linux)
+    - adb (Android capture)
+    - Proxifier (Windows, for bundled-SSL apps)
+
+# Entry workflows — ordered by frequency of use
+entry_workflows:
+  - workflows/01-environment-setup.md
+  - workflows/02-start-capture.md
+  - workflows/04-analyze-findings.md
+
+# 3-tier asset model
+asset_layers:
+  reasoning:
+    - SKILL.md
+    - rules/
+    - workflows/
+    - references/
+  execution:
+    - scripts/
+    - templates/
+    - tests/
+  static:
+    - assets/
+    - examples/
+
+status: stable

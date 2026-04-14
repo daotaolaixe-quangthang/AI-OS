@@ -1,0 +1,15 @@
+name: traffic-analysis
+description: >
+  Full traffic capture and analysis workflow bundle.
+  Covers capture, sanitization, replay, and report generation.
+version: 1.0.0
+status: partial
+
+skills:
+  - name: mitmproxy-traffic-capture
+    path: skills/mitmproxy-traffic-capture
+    status: stable
+
+  - name: http-replay-analysis    # planned
+    path: skills/http-replay-analysis
+    status: planned

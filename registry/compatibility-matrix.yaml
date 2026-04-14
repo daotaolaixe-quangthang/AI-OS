@@ -1,0 +1,45 @@
+# Agent Compatibility Matrix
+# ⚠️  PLANNING DOC — This file is maintained manually for human reference only.
+#     No tooling reads or generates it. Use it to plan agent capability coverage.
+# Scores: full | partial | adapter-required | not-supported
+
+agents:
+  claude:
+    vendor: Anthropic
+    ingest_method: file_read
+    max_context: 200k_tokens
+    notes: Reads markdown natively. Prefer SKILL.md → workflow files. No tool execution.
+    skill_compatibility:
+      mitmproxy-traffic-capture: full
+
+  google-antigravity:
+    vendor: Google DeepMind
+    ingest_method: file_read + mcp_tools
+    max_context: 1m_tokens
+    notes: Has MCP tool access (gpm-bridge). Can execute scripts directly. Reads manifest + SKILL.md + adapter.
+    skill_compatibility:
+      mitmproxy-traffic-capture: full
+
+  cline:
+    vendor: Cline (VS Code)
+    ingest_method: file_read + terminal
+    max_context: varies_by_model
+    notes: Can run terminal commands. Reads workspace files. Add skill path to workspace.
+    skill_compatibility:
+      mitmproxy-traffic-capture: full
+
+  continue:
+    vendor: Continue.dev
+    ingest_method: file_read + context_providers
+    max_context: varies_by_model
+    notes: Use @file or @folder to inject skill context. Works well with manifest + SKILL.md.
+    skill_compatibility:
+      mitmproxy-traffic-capture: full
+
+  codex:
+    vendor: OpenAI
+    ingest_method: file_read
+    max_context: 128k_tokens
+    notes: Code-focused. Load SKILL.md + relevant workflow + scripts for best results.
+    skill_compatibility:
+      mitmproxy-traffic-capture: full
