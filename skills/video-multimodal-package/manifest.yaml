@@ -1,0 +1,113 @@
+name: video-multimodal-package
+version: 0.1.3
+license: MIT
+activation: /video-multimodal-package
+
+description: >
+  Use this skill when you need to turn an MP4 or other local video into a compact,
+  agent-readable multimodal package instead of handing an AI the raw video. It is
+  for extracting representative frames, timestamped speech transcript, merged
+  timeline context, and a summary that any AI agent can load lazily. Activates on:
+  package video for AI, extract key frames and transcript, summarize MP4 for any
+  agent, convert a screen recording into agent-readable artifacts.
+
+trigger_keywords:
+  - package video for ai
+  - extract key frames
+  - key frames and transcript
+  - summarize mp4
+  - agent-readable video
+  - screen recording summary
+  - video timeline package
+
+trigger_contexts:
+  - User wants to make an MP4 understandable to any AI agent without sending the raw video directly
+  - User needs a compact bundle of selected frames and transcript for a screen recording or walkthrough
+  - User wants a reusable artifact package that Claude, Codex, Continue, or other agents can read consistently
+
+entrypoint: SKILL.md
+readme: README.md
+changelog: CHANGELOG.md
+
+tags:
+  - video
+  - mp4
+  - multimodal
+  - transcription
+  - frame-selection
+  - timeline
+  - summarization
+
+platforms:
+  - windows
+  - linux
+
+agent_compatibility:
+  - claude
+  - google-antigravity
+  - cline
+  - continue
+  - codex
+
+recommended_files:
+  - SKILL.md
+  - agents/<your-agent>.md
+  - workflows/02-package-video.md
+  - references/output-schema.md
+  - references/frame-selection-policy.md
+
+inputs:
+  - Local video path (.mp4 primary; .mov, .mkv, and .webm can follow the same pipeline)
+  - Optional output directory for packaged artifacts
+  - Packaging mode: fast, balanced, or detail
+  - Optional language hint for speech transcription
+  - Optional transcript backend override: faster-whisper or whisper.cpp
+
+outputs:
+  - package.json — top-level artifact manifest for agents
+  - summary.md — concise multimodal summary for human and agent review
+  - timeline.json — merged timeline linking transcript segments and selected frames
+  - transcript.json and transcript.srt — timestamped speech transcript outputs
+  - frames/ — selected representative frames with deterministic timestamped filenames
+  - artifacts/report.json — processing metadata and warnings
+
+dependencies:
+  external: []
+  required_tools:
+    - python >= 3.10
+    - ffmpeg
+  optional_tools:
+    - faster-whisper
+    - whisper.cpp
+    - opencv-python
+    - numpy
+    - Pillow
+    - ImageHash
+  internal: []
+
+entry_workflows:
+  - workflows/01-environment-setup.md
+  - workflows/02-package-video.md
+  - workflows/03-review-output.md
+
+asset_layers:
+  reasoning:
+    - SKILL.md
+    - rules/
+    - workflows/
+    - references/
+  execution:
+    - scripts/
+    - templates/
+    - tests/
+  static:
+    - assets/
+    - examples/
+
+status: stable
+
+metadata:
+  author: AI-OS Contributors
+  created: 2026-04-22
+  last_reviewed: 2026-04-24
+  review_interval_days: 90

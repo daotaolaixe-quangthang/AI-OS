@@ -4,7 +4,7 @@ skill-registry.py v1.1 -- AI-OS Skill Registry CLI
 Zero external dependencies -- pure Python stdlib only.
 
 Commands:
-  generate            Scan skills/ and write registry/skills-index.json
+  generate            Scan skills/ and write registry JSON + YAML mirrors
   list                List all skills (filterable by --tag, --status)
   search <query>      Search skills by name/description/tags/trigger_keywords
   info <skill-name>   Show full manifest details for a skill
@@ -38,6 +38,8 @@ TOOLING      = REPO_ROOT / "tooling"
 
 INDEX_JSON   = REGISTRY_DIR / "skills-index.json"
 TAGS_JSON    = REGISTRY_DIR / "tags-index.json"
+INDEX_YAML   = REGISTRY_DIR / "skills-index.yaml"
+TAGS_YAML    = REGISTRY_DIR / "tags-index.yaml"
 
 
 # ---------------------------------------------------------------------------
@@ -56,6 +58,79 @@ def _load_manifest(skill_dir: Path) -> dict:
 def _safe_print(msg: str) -> None:
     """ASCII-safe print for Windows cp1252."""
     print(msg.encode("ascii", errors="replace").decode("ascii"))
+
+
+def _yaml_scalar(value) -> str:
+    if value is None:
+        return '""'
+    text = str(value)
+    if text == "":
+        return '""'
+    if any(ch in text for ch in [":", "#", "[", "]", "{", "}", ","]) or text.strip() != text:
+        escaped = text.replace('"', '\\"')
+        return f'"{escaped}"'
+    return text
+
+
+def _yaml_list(items: list[str], indent: int = 0) -> str:
+    prefix = " " * indent
+    if not items:
+        return f"{prefix}[]"
+    return "\n".join(f"{prefix}- {_yaml_scalar(item)}" for item in items)
+
+
+def _build_skills_yaml(entries: list[dict]) -> str:
+    lines = [
+        "# skills-index.yaml",
+        "# Human-readable mirror of registry/skills-index.json",
+        "# ⚠️  Do NOT edit manually — regenerate with: python tooling/skill-registry.py generate",
+        "# Primary machine format is JSON (skills-index.json)",
+        "# YAML is provided as a convenient human-readable reference only.",
+        "",
+        "skills:",
+    ]
+    for entry in entries:
+        lines.extend([
+            f"  - name: {_yaml_scalar(entry.get('name', ''))}",
+            f"    path: {_yaml_scalar(entry.get('path', ''))}",
+            f"    version: {_yaml_scalar(entry.get('version', ''))}",
+            f"    license: {_yaml_scalar(entry.get('license', ''))}",
+            f"    activation: {_yaml_scalar(entry.get('activation', ''))}",
+            f"    entrypoint: {_yaml_scalar(entry.get('entrypoint', ''))}",
+            f"    description: >-",
+            f"      {(entry.get('description', '') or '').strip()}",
+            "    tags:",
+            _yaml_list(entry.get("tags", []) or [], indent=6),
+            "    platforms:",
+            _yaml_list(entry.get("platforms", []) or [], indent=6),
+            "    agent_compatibility:",
+            _yaml_list(entry.get("agent_compatibility", []) or [], indent=6),
+            f"    status: {_yaml_scalar(entry.get('status', ''))}",
+            f"    last_reviewed: {_yaml_scalar(entry.get('last_reviewed', ''))}",
+            f"    author: {_yaml_scalar(entry.get('author', ''))}",
+            "    trigger_keywords:",
+            _yaml_list(entry.get("trigger_keywords", []) or [], indent=6),
+            "    trigger_contexts:",
+            _yaml_list(entry.get("trigger_contexts", []) or [], indent=6),
+            "",
+        ])
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def _build_tags_yaml(tag_map: dict[str, list[str]]) -> str:
+    lines = [
+        "# tags-index.yaml",
+        "# Human-readable mirror of registry/tags-index.json",
+        "# ⚠️  Do NOT edit manually — regenerate with: python tooling/skill-registry.py generate",
+        "",
+        "tags:",
+    ]
+    for tag in sorted(tag_map):
+        lines.append(f"  {_yaml_scalar(tag)}:")
+        lines.append("    skills:")
+        lines.append(_yaml_list(tag_map[tag], indent=6))
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
 
 
 # ---------------------------------------------------------------------------
@@ -177,14 +252,22 @@ def cmd_generate(args: list[str]) -> int:
 
     REGISTRY_DIR.mkdir(parents=True, exist_ok=True)
     INDEX_JSON.write_text(json.dumps(index_data, indent=2, ensure_ascii=True), encoding="utf-8")
-    TAGS_JSON.write_text( json.dumps(tags_data,  indent=2, ensure_ascii=True), encoding="utf-8")
+    TAGS_JSON.write_text(json.dumps(tags_data, indent=2, ensure_ascii=True), encoding="utf-8")
+    INDEX_YAML.write_text(_build_skills_yaml(entries), encoding="utf-8")
+    TAGS_YAML.write_text(_build_tags_yaml(tag_map), encoding="utf-8")
 
     if as_json:
-        print(json.dumps({"written": str(INDEX_JSON), "skills": len(entries), "tags": len(tag_map)}))
+        print(json.dumps({
+            "written": [str(INDEX_JSON), str(TAGS_JSON), str(INDEX_YAML), str(TAGS_YAML)],
+            "skills": len(entries),
+            "tags": len(tag_map),
+        }))
     else:
         _safe_print(f"\n[OK] Registry written:")
         _safe_print(f"     {INDEX_JSON}  ({len(entries)} skills)")
         _safe_print(f"     {TAGS_JSON}  ({len(tag_map)} tags)")
+        _safe_print(f"     {INDEX_YAML}  (mirror)")
+        _safe_print(f"     {TAGS_YAML}  (mirror)")
     return 0
 
 
@@ -473,7 +556,7 @@ HELP_TEXT = """\
 skill-registry.py v1.1 -- AI-OS Skill Registry CLI
 
 Commands:
-  generate                     Scan skills/ and write registry JSON
+  generate                     Scan skills/ and write registry JSON + YAML mirrors
   list [--tag TAG] [--status S] List skills (filterable)
   search <query>               Search by name/description/tags/trigger_keywords
   info <skill-name>            Show full manifest details

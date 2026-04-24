@@ -5,7 +5,7 @@
 
 <!-- ⚠️ Pre-publication: Replace YOUR_ORG with your GitHub org/username before making this repo public -->
 [![Quality Gates](https://github.com/YOUR_ORG/AI-OS/actions/workflows/validate.yml/badge.svg)](https://github.com/YOUR_ORG/AI-OS/actions/workflows/validate.yml)
-[![Skills](https://img.shields.io/badge/skills-1-blue)](#available-skills)
+[![Skills](https://img.shields.io/badge/skills-2-blue)](#available-skills)
 [![Schema](https://img.shields.io/badge/schema-v2.0.0-green)](shared/schemas/manifest.schema.yaml)
 [![License](https://img.shields.io/badge/license-MIT-brightgreen)](LICENSE)
 
@@ -116,11 +116,13 @@ Full index: [`registry/skills-index.json`](registry/skills-index.json)
 python tooling/skill-registry.py list
 python tooling/skill-registry.py search proxy
 python tooling/skill-registry.py info mitmproxy-traffic-capture
+python tooling/skill-registry.py info video-multimodal-package
 ```
 
 | Skill | Activation | Description | Tags |
 |-------|-----------|-------------|------|
 | [mitmproxy-traffic-capture](skills/mitmproxy-traffic-capture) | `/mitmproxy-traffic-capture` | Capture, sanitize, replay & analyze HTTP/HTTPS traffic | traffic, proxy, debug, ssl |
+| [video-multimodal-package](skills/video-multimodal-package) | `/video-multimodal-package` | Package local video into selected frames, transcript, timeline, and summary artifacts for AI agents | video, multimodal, transcript, timeline |
 
 ---
 
@@ -166,7 +168,7 @@ python skills/<skill>/tests/smoke.py
 
 ### Registry CLI
 ```bash
-python tooling/skill-registry.py generate     # rebuild registry JSON
+python tooling/skill-registry.py generate     # rebuild registry JSON + YAML mirrors
 python tooling/skill-registry.py list         # list all skills
 python tooling/skill-registry.py list --tag proxy --status stable
 python tooling/skill-registry.py search mitmproxy

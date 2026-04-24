@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generated_at": "2026-04-14"
+    "generated_at": "2026-04-24"
   },
   "tags": {
     "traffic-capture": [
@@ -29,6 +29,27 @@
     ],
     "network-audit": [
       "mitmproxy-traffic-capture"
+    ],
+    "video": [
+      "video-multimodal-package"
+    ],
+    "mp4": [
+      "video-multimodal-package"
+    ],
+    "multimodal": [
+      "video-multimodal-package"
+    ],
+    "transcription": [
+      "video-multimodal-package"
+    ],
+    "frame-selection": [
+      "video-multimodal-package"
+    ],
+    "timeline": [
+      "video-multimodal-package"
+    ],
+    "summarization": [
+      "video-multimodal-package"
     ]
   }
 }

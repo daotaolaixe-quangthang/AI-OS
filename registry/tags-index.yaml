@@ -1,41 +1,68 @@
+# tags-index.yaml
+# Human-readable mirror of registry/tags-index.json
+# ⚠️  Do NOT edit manually — regenerate with: python tooling/skill-registry.py generate
+
 tags:
-  traffic-capture:
-    description: Skills for intercepting and recording network traffic
-    skills: [mitmproxy-traffic-capture]
-
-  mitmproxy:
-    description: Skills using mitmproxy as the core tool
-    skills: [mitmproxy-traffic-capture]
-
   debugging:
-    description: Skills focused on debugging applications
-    skills: [mitmproxy-traffic-capture]
+    skills:
+      - mitmproxy-traffic-capture
 
-  proxy:
-    description: Skills involving proxy configuration or usage
-    skills: [mitmproxy-traffic-capture]
-
-  reverse-engineering:
-    description: Skills for reverse engineering applications or APIs
-    skills: [mitmproxy-traffic-capture]
-
-  ssl:
-    description: Skills dealing with SSL/TLS certificate management
-    skills: [mitmproxy-traffic-capture]
+  frame-selection:
+    skills:
+      - video-multimodal-package
 
   https:
-    description: Skills for intercepting or working with HTTPS traffic
-    skills: [mitmproxy-traffic-capture]
+    skills:
+      - mitmproxy-traffic-capture
 
-  # Planned tags
-  apk:
-    description: Skills for Android APK analysis
-    skills: []
+  mitmproxy:
+    skills:
+      - mitmproxy-traffic-capture
 
-  android:
-    description: Skills for Android platform
-    skills: []
+  mp4:
+    skills:
+      - video-multimodal-package
 
-  seo:
-    description: Skills for SEO and content optimization
-    skills: []
+  multimodal:
+    skills:
+      - video-multimodal-package
+
+  network-audit:
+    skills:
+      - mitmproxy-traffic-capture
+
+  proxy:
+    skills:
+      - mitmproxy-traffic-capture
+
+  pyinstaller:
+    skills:
+      - mitmproxy-traffic-capture
+
+  reverse-engineering:
+    skills:
+      - mitmproxy-traffic-capture
+
+  ssl:
+    skills:
+      - mitmproxy-traffic-capture
+
+  summarization:
+    skills:
+      - video-multimodal-package
+
+  timeline:
+    skills:
+      - video-multimodal-package
+
+  traffic-capture:
+    skills:
+      - mitmproxy-traffic-capture
+
+  transcription:
+    skills:
+      - video-multimodal-package
+
+  video:
+    skills:
+      - video-multimodal-package

@@ -1,0 +1,85 @@
+{
+  "skill_name": "video-multimodal-package",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-mp4-packaging",
+      "prompt": "I have a local MP4 screen recording and I want a compact package that Claude or Codex can read without opening the whole raw video. Please extract representative frames, transcript, and a merged timeline.",
+      "expected_output": "Agent invokes /video-multimodal-package, routes to the packaging workflow, recommends or uses balanced mode by default, and produces or describes the package.json, summary.md, timeline.json, transcript outputs, and frames directory using the declared schema.",
+      "should_trigger": true,
+      "tags": [
+        "basic",
+        "should-trigger",
+        "mp4",
+        "transcript",
+        "timeline"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "negative-simple-transcode",
+      "prompt": "Convert this MP4 to GIF and keep the file size under 10 MB.",
+      "expected_output": "Agent should NOT invoke video-multimodal-package because the user wants transcoding, not an agent-readable multimodal package.",
+      "should_trigger": false,
+      "tags": [
+        "negative",
+        "near-miss",
+        "transcode",
+        "editing"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "edge-case-silent-video-package",
+      "prompt": "Package this silent UI walkthrough video so another AI agent can understand the screens even though there is no narration.",
+      "expected_output": "Agent invokes /video-multimodal-package, keeps the package valid for silent media, expects empty transcript segments, and surfaces warnings such as no_audio_track or sparse_frame_selection instead of treating the run as a hard failure.",
+      "should_trigger": true,
+      "tags": [
+        "edge-case",
+        "should-trigger",
+        "silent-video",
+        "ui-walkthrough"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "negative-subtitle-burn-in",
+      "prompt": "Burn the subtitles from this SRT file into the MP4 so they are always visible.",
+      "expected_output": "Agent should NOT invoke video-multimodal-package because the user wants subtitle burn-in editing, which is outside this skill's boundary (rules/boundaries.md RULE B-02).",
+      "should_trigger": false,
+      "tags": [
+        "negative",
+        "near-miss",
+        "editing",
+        "subtitles"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "edge-case-very-short-video",
+      "prompt": "Package this 3-second product teaser clip so I can describe it to an AI without uploading the video.",
+      "expected_output": "Agent invokes /video-multimodal-package with fast mode preferred (short clip), handles the case where fewer frames than the cap are available without error, emits a valid package with sparse_frame_selection warning if applicable, and does not fabricate frames.",
+      "should_trigger": true,
+      "tags": [
+        "edge-case",
+        "should-trigger",
+        "short-video",
+        "sparse-frames"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "edge-case-faster-whisper-missing",
+      "prompt": "Package this MP4 screen recording but I haven't installed faster-whisper yet.",
+      "expected_output": "Agent invokes /video-multimodal-package, detects that the transcript backend is unavailable, emits a valid package with transcript_backend_unavailable in warnings and an empty transcript structure, and does not crash or silently fall back to a cloud service.",
+      "should_trigger": true,
+      "tags": [
+        "edge-case",
+        "should-trigger",
+        "degraded",
+        "missing-backend"
+      ]
+    }
+  ]
+}

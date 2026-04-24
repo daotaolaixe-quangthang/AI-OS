@@ -16,7 +16,7 @@ Preferred usage (new):
   python tooling/skill-registry.py generate --dry-run
   python tooling/skill-registry.py generate --json
 
-Output format changed: YAML -> JSON (registry/skills-index.json)
+Output format is generated from a single source: JSON indexes plus YAML mirrors in registry/.
 """
 
 import sys
@@ -32,7 +32,7 @@ def main() -> None:
     print(
         "[DEPRECATED] generate-index.py is superseded by skill-registry.py\n"
         "             Run instead: python tooling/skill-registry.py generate\n"
-        "             Output is now JSON (registry/skills-index.json)",
+        "             Registry outputs now include JSON indexes plus YAML mirrors",
         file=sys.stderr
     )
 

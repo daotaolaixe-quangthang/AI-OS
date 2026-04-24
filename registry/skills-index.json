@@ -1,8 +1,8 @@
 {
   "_meta": {
     "generated_by": "tooling/skill-registry.py",
-    "generated_at": "2026-04-14",
-    "total": 1
+    "generated_at": "2026-04-24",
+    "total": 2
   },
   "skills": [
     {
@@ -38,14 +38,14 @@
       "entrypoint": "SKILL.md",
       "last_reviewed": "2026-04-14",
       "author": "AI-OS Contributors",
-      "indexed_at": "2026-04-14",
+      "indexed_at": "2026-04-24",
       "trigger_keywords": [
         "capture traffic",
         "intercept HTTP",
         "intercept HTTPS",
         "mitmproxy",
         "proxy capture",
-        "b\u00e1t traffic",
+        "b\u1eaft traffic",
         "reverse API",
         "debug traffic",
         "network audit",
@@ -56,6 +56,53 @@
         "User needs to reverse-engineer an application's API by capturing live network traffic",
         "User wants to replay, fake, or spoof server responses for testing purposes",
         "User encounters SSL/TLS certificate errors while trying to proxy a PyInstaller app"
+      ]
+    },
+    {
+      "name": "video-multimodal-package",
+      "path": "skills/video-multimodal-package",
+      "version": "0.1.3",
+      "license": "MIT",
+      "activation": "/video-multimodal-package",
+      "description": "Use this skill when you need to turn an MP4 or other local video into a compact, agent-readable multimodal package instead of handing an AI the raw video. It is for extracting representative frames, t",
+      "tags": [
+        "video",
+        "mp4",
+        "multimodal",
+        "transcription",
+        "frame-selection",
+        "timeline",
+        "summarization"
+      ],
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "agent_compatibility": [
+        "claude",
+        "google-antigravity",
+        "cline",
+        "continue",
+        "codex"
+      ],
+      "status": "stable",
+      "entrypoint": "SKILL.md",
+      "last_reviewed": "2026-04-24",
+      "author": "AI-OS Contributors",
+      "indexed_at": "2026-04-24",
+      "trigger_keywords": [
+        "package video for ai",
+        "extract key frames",
+        "key frames and transcript",
+        "summarize mp4",
+        "agent-readable video",
+        "screen recording summary",
+        "video timeline package"
+      ],
+      "trigger_contexts": [
+        "User wants to make an MP4 understandable to any AI agent without sending the raw video directly",
+        "User needs a compact bundle of selected frames and transcript for a screen recording or walkthrough",
+        "User wants a reusable artifact package that Claude, Codex, Continue, or other agents can read consistently"
       ]
     }
   ]

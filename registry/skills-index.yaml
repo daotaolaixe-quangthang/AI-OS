@@ -7,14 +7,12 @@
 skills:
   - name: mitmproxy-traffic-capture
     path: skills/mitmproxy-traffic-capture
-    version: "2.1.0"
+    version: 2.1.0
     license: MIT
     activation: /mitmproxy-traffic-capture
     entrypoint: SKILL.md
     description: >-
-      Capture, sanitize, replay, and analyze HTTP/HTTPS application traffic using
-      mitmproxy. Use this skill when you need request-response visibility, endpoint
-      discovery, traffic recording, proxy debugging, or SSL interception.
+      Capture, sanitize, replay, and analyze HTTP/HTTPS application traffic using mitmproxy. Use this skill when you need request-response visibility, endpoint discovery, traffic recording, proxy debugging,
     tags:
       - traffic-capture
       - mitmproxy
@@ -35,11 +33,8 @@ skills:
       - continue
       - codex
     status: stable
-    last_reviewed: "2026-04-14"
+    last_reviewed: 2026-04-14
     author: AI-OS Contributors
-    bundle_membership:
-      - traffic-analysis
-      - mobile-debugging-starter
     trigger_keywords:
       - capture traffic
       - intercept HTTP
@@ -54,24 +49,46 @@ skills:
     trigger_contexts:
       - User wants to intercept and inspect HTTP/HTTPS requests from a desktop app or script
       - User needs to reverse-engineer an application's API by capturing live network traffic
-      - User wants to replay, fake, or spoof server responses for testing purposes
+      - "User wants to replay, fake, or spoof server responses for testing purposes"
       - User encounters SSL/TLS certificate errors while trying to proxy a PyInstaller app
 
-  # Future skills — uncomment when ready
-  # - name: apk-static-recon
-  #   path: skills/apk-static-recon
-  #   version: "1.0.0"
-  #   tags: [apk, android, static-analysis]
-  #   status: planned
-
-  # - name: http-replay-analysis
-  #   path: skills/http-replay-analysis
-  #   version: "1.0.0"
-  #   tags: [http, replay, analysis]
-  #   status: planned
-
-  # - name: seo-content-brief-builder
-  #   path: skills/seo-content-brief-builder
-  #   version: "1.0.0"
-  #   tags: [seo, content, writing]
-  #   status: planned
+  - name: video-multimodal-package
+    path: skills/video-multimodal-package
+    version: 0.1.3
+    license: MIT
+    activation: /video-multimodal-package
+    entrypoint: SKILL.md
+    description: >-
+      Use this skill when you need to turn an MP4 or other local video into a compact, agent-readable multimodal package instead of handing an AI the raw video. It is for extracting representative frames, t
+    tags:
+      - video
+      - mp4
+      - multimodal
+      - transcription
+      - frame-selection
+      - timeline
+      - summarization
+    platforms:
+      - windows
+      - linux
+    agent_compatibility:
+      - claude
+      - google-antigravity
+      - cline
+      - continue
+      - codex
+    status: stable
+    last_reviewed: 2026-04-24
+    author: AI-OS Contributors
+    trigger_keywords:
+      - package video for ai
+      - extract key frames
+      - key frames and transcript
+      - summarize mp4
+      - agent-readable video
+      - screen recording summary
+      - video timeline package
+    trigger_contexts:
+      - User wants to make an MP4 understandable to any AI agent without sending the raw video directly
+      - User needs a compact bundle of selected frames and transcript for a screen recording or walkthrough
+      - "User wants a reusable artifact package that Claude, Codex, Continue, or other agents can read consistently"
