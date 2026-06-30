@@ -2,9 +2,59 @@
   "_meta": {
     "generated_by": "tooling/skill-registry.py",
     "generated_at": "2026-04-24",
-    "total": 2
+    "total": 3
   },
   "skills": [
+    {
+      "name": "human-writing",
+      "path": "skills/human-writing",
+      "version": "0.1.0",
+      "license": "MIT",
+      "activation": "/human-writing",
+      "description": "Use this skill when you need to normalize AI-telltale punctuation, hidden spacing, and decorative Unicode symbols without damaging real language text. It is for cleaning prose, markdown, docs, code co",
+      "tags": [
+        "human-writing",
+        "writing",
+        "normalization",
+        "punctuation",
+        "unicode",
+        "markdown",
+        "docs",
+        "vietnamese",
+        "plain-text"
+      ],
+      "platforms": [
+        "any"
+      ],
+      "agent_compatibility": [
+        "claude",
+        "google-antigravity",
+        "cline",
+        "continue",
+        "codex"
+      ],
+      "status": "draft",
+      "entrypoint": "SKILL.md",
+      "last_reviewed": "2026-04-24",
+      "author": "AI-OS Contributors",
+      "indexed_at": "2026-04-24",
+      "trigger_keywords": [
+        "clean ai punctuation",
+        "normalize unicode symbols",
+        "preserve vietnamese accents",
+        "plain-text normalization",
+        "markdown cleanup",
+        "docs cleanup",
+        "terminal-safe text",
+        "remove decorative unicode"
+      ],
+      "trigger_contexts": [
+        "User wants AI-written prose, markdown, or docs cleaned up so punctuation and symbols look more human and copy safely",
+        "User wants Vietnamese or another real language preserved while removing curly quotes, em dashes, emoji, hidden spaces, or decorative bullets",
+        "User needs code comments, config text, logs, or CLI help normalized without changing syntax or transliterating language text",
+        "User reports that a style prompt or writing helper is stripping accents and wants a safer normalization rule set"
+      ]
+    },
     {
       "name": "mitmproxy-traffic-capture",
       "path": "skills/mitmproxy-traffic-capture",

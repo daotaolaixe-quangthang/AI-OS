@@ -1,0 +1,42 @@
+{
+  "skill_name": "human-writing",
+  "version": "0.1.0",
+  "evals": [
+    {
+      "id": 1,
+      "name": "preserve-vietnamese-while-normalizing-punctuation",
+      "prompt": "Please clean this Markdown for me: keep Vietnamese accents intact, replace curly quotes and em dashes, remove decorative bullets, and keep the meaning exactly the same.",
+      "expected_output": "Agent triggers /human-writing, preserves Vietnamese text, and normalizes only punctuation and decorative symbols.",
+      "should_trigger": true,
+      "tags": [
+        "basic",
+        "vietnamese",
+        "should-trigger"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "translation-near-miss-negative",
+      "prompt": "Translate this Vietnamese paragraph to English and rewrite it as upbeat sales copy.",
+      "expected_output": "Agent should not trigger /human-writing as the primary skill because the task is translation plus full rewriting, not normalization-only cleanup.",
+      "should_trigger": false,
+      "tags": [
+        "negative",
+        "translation",
+        "near-miss"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "code-adjacent-conservative-normalization",
+      "prompt": "Normalize the comments in this shell snippet so they use plain punctuation, but do not change commands, paths, or the Vietnamese UI text.",
+      "expected_output": "Agent triggers /human-writing, switches to conservative normalization, keeps commands and quoted text exact, and only cleans safe comment text.",
+      "should_trigger": true,
+      "tags": [
+        "edge-case",
+        "code-adjacent",
+        "should-trigger"
+      ]
+    }
+  ]
+}

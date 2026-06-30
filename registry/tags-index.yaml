@@ -7,6 +7,10 @@ tags:
     skills:
       - mitmproxy-traffic-capture
 
+  docs:
+    skills:
+      - human-writing
+
   frame-selection:
     skills:
       - video-multimodal-package
@@ -14,6 +18,14 @@ tags:
   https:
     skills:
       - mitmproxy-traffic-capture
+
+  human-writing:
+    skills:
+      - human-writing
+
+  markdown:
+    skills:
+      - human-writing
 
   mitmproxy:
     skills:
@@ -31,9 +43,21 @@ tags:
     skills:
       - mitmproxy-traffic-capture
 
+  normalization:
+    skills:
+      - human-writing
+
+  plain-text:
+    skills:
+      - human-writing
+
   proxy:
     skills:
       - mitmproxy-traffic-capture
+
+  punctuation:
+    skills:
+      - human-writing
 
   pyinstaller:
     skills:
@@ -63,6 +87,18 @@ tags:
     skills:
       - video-multimodal-package
 
+  unicode:
+    skills:
+      - human-writing
+
   video:
     skills:
       - video-multimodal-package
+
+  vietnamese:
+    skills:
+      - human-writing
+
+  writing:
+    skills:
+      - human-writing

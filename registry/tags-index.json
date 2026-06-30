@@ -3,6 +3,33 @@
     "generated_at": "2026-04-24"
   },
   "tags": {
+    "human-writing": [
+      "human-writing"
+    ],
+    "writing": [
+      "human-writing"
+    ],
+    "normalization": [
+      "human-writing"
+    ],
+    "punctuation": [
+      "human-writing"
+    ],
+    "unicode": [
+      "human-writing"
+    ],
+    "markdown": [
+      "human-writing"
+    ],
+    "docs": [
+      "human-writing"
+    ],
+    "vietnamese": [
+      "human-writing"
+    ],
+    "plain-text": [
+      "human-writing"
+    ],
     "traffic-capture": [
       "mitmproxy-traffic-capture"
     ],
